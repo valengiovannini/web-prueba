@@ -69,7 +69,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 .process-canvas canvas{display:block;width:100%;height:100%}
 .process-copy{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .process-copy .eyebrow{color:#C9CCE6}
-.counter{margin:0;font-variant-numeric:tabular-nums;font-family:var(--sans);font-size:clamp(44px,6vw,64px);line-height:1;font-weight:500}
 .process-copy p{margin:0;color:#E4E1F0}
 .bar{height:2px;background:rgba(243,238,227,.25)} .bar span{display:block;height:100%;width:0;background:var(--paper)}
 
@@ -144,7 +143,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     </figure>
     <!-- 3 · El pie de la obra, discreto -->
     <div class="wrap hero-caption">
-      <p><em>Hanami</em> · Tinta sobre papel · [AÑO]</p>
+      <p><em>Hanami</em> · <span id="dotCount">33.629</span> puntos · Tinta sobre papel · [AÑO]</p>
       <button class="btn-text" type="button" id="heroReplay">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
         Ver cómo se arma
@@ -169,9 +168,8 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
         <div class="process-canvas"><canvas id="processCanvas" role="img" aria-label="Hanami construyéndose punto por punto"></canvas></div>
         <div class="process-copy">
           <p class="eyebrow">Cómo se hace una obra</p>
-          <p class="counter" id="counter">0</p>
-          <!-- Completá CANTIDAD y HORAS con los datos reales de la obra -->
-          <p>de <span id="total">0</span> puntos, tomados uno por uno del escaneo de <em>Hanami</em>. En papel llevó [HORAS] horas de tinta.</p>
+          <!-- Completá HORAS con el dato real de la obra -->
+          <p><em>Hanami</em> se dibuja a medida que bajás. En papel llevó [HORAS] horas de tinta.</p>
           <div class="bar" aria-hidden="true"><span id="bar"></span></div>
         </div>
       </div>
@@ -385,8 +383,8 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   // ---- B · Proceso: Hanami se dibuja con el scroll ----
   const section = document.getElementById('process');
   const pc = document.getElementById('processCanvas');
-  const counter = document.getElementById('counter'), bar = document.getElementById('bar');
-  document.getElementById('total').textContent = N.toLocaleString('es-AR');
+  const bar = document.getElementById('bar');
+  document.getElementById('dotCount').textContent = N.toLocaleString('es-AR');   // cantidad de puntos de Hanami, junto al título
   let P, prog = 0;
 
   function drawProcess(){
@@ -394,7 +392,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     const {ctx, w, h} = P, n = Math.round(prog * N);
     ctx.clearRect(0, 0, w, h); ctx.fillStyle = INK;
     drawDots(ctx, w, h, n, i => PX[i]*w, i => PY[i]*h, 1);
-    counter.textContent = n.toLocaleString('es-AR');
     bar.style.width = (prog*100).toFixed(1) + '%';
   }
   function setupProcess(){ P = fit(pc); drawProcess(); }
