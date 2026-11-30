@@ -293,9 +293,11 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     let s = 11; const rnd = () => (s = (s*16807) % 2147483647, (s-1)/2147483646);
     SX = new Float32Array(count); SY = new Float32Array(count); DELAY = new Float32Array(count);
     for (let i = 0; i < count; i++){
-      // punto de partida: disperso, pero sin perder del todo la huella de la obra
-      SX[i] = PX[i] + (rnd()*1.1 - 0.05 - PX[i]) * 0.8;
-      SY[i] = PY[i] + (rnd()*1.2 - 0.1 - PY[i]) * 0.85;
+      // punto de partida: una nube más densa en el centro que se deshilacha hacia los bordes
+      const g1 = Math.sqrt(-2*Math.log(rnd() + 1e-9)) * Math.cos(6.2832*rnd());
+      const g2 = Math.sqrt(-2*Math.log(rnd() + 1e-9)) * Math.cos(6.2832*rnd());
+      SX[i] = PX[i] + (0.5 + g1*0.27 - PX[i]) * 0.8;
+      SY[i] = PY[i] + (0.5 + g2*0.22 - PY[i]) * 0.85;
       DELAY[i] = WAIT + PX[i]*SWEEP + rnd()*JITTER;   // barrido de izquierda a derecha, como una brisa
     }
   }
@@ -322,9 +324,27 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
       i => (SX[i] + (PX[i] - SX[i]) * K[i]) * w,
       i => (SY[i] + (PY[i] - SY[i]) * K[i]) * h,
       replaying ? 1 : Math.min(1, t / 0.6));
+    // velo suave en los bordes mientras los puntos están dispersos: se ve una nube, no un rectángulo
+    const formed = (replaying && t < OUT) ? 1 - ease(Math.min(1, t / OUT))
+      : ease(Math.min(1, Math.max(0, (t - base - WAIT) / (SWEEP + JITTER + TRAVEL*0.7))));
+    softEdges(ctx, w, h, formed);
     const end = base + WAIT + SWEEP + JITTER + TRAVEL;
     if (!crossing && t > end - 0.5){ crossing = true; finish(); }   // el fundido empieza mientras se acomodan los últimos
     if (t < end + 0.1){ raf = requestAnimationFrame(frame); return; }
+  }
+
+  function softEdges(ctx, w, h, formed){
+    if (formed >= 0.999) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.translate(w/2, h/2); ctx.scale(w/2, h/2);            // gradiente elíptico del tamaño de la obra
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.3, 'rgba(0,0,0,1)');
+    g.addColorStop(0.75, `rgba(0,0,0,${0.35 + 0.65*formed})`);
+    g.addColorStop(1, `rgba(0,0,0,${formed})`);
+    ctx.fillStyle = g; ctx.fillRect(-1.5, -1.5, 3, 3);
+    ctx.restore();
   }
 
   function finish(){
