@@ -162,10 +162,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     <!-- 3 · El pie de la obra, discreto -->
     <div class="wrap hero-caption">
       <p><em>Hanami</em> · <span id="dotCount">33.629</span> puntos · Tinta sobre papel · [AÑO]</p>
-      <button class="btn-text" type="button" id="heroReplay">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
-        Ver cómo se arma
-      </button>
     </div>
   </section>
 
@@ -384,13 +380,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     drawDots(ctx, w, h, N, i => TX[i], i => TY[i], 1);
   }
 
-  document.getElementById('heroReplay').addEventListener('click', () => {
-    if (reduceMotion) return;
-    // los puntos digitales reaparecen sobre la obra, se dispersan y se vuelven a armar
-    cancelAnimationFrame(raf); drawFinal();
-    stage.classList.remove('is-done');
-    setTimeout(() => play(true), 1100);
-  });
 
   const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   ready.then(() => {
