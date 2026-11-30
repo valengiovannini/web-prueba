@@ -26,9 +26,9 @@ a{color:var(--ink)} a:hover{color:#3B46A3}
 .eyebrow{margin:0;font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 
-.site-header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 32px;align-items:center;padding-top:32px;padding-bottom:32px}
+.site-header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 32px;align-items:center;padding-top:28px;padding-bottom:12px}
 .brand{font-family:var(--sans);font-weight:700;font-size:22px;line-height:30px;letter-spacing:0;text-decoration:none;text-align:center}
-.site-nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--serif);font-size:clamp(20px,1.9vw,26px)}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--serif);font-size:clamp(18px,1.6vw,22px)}
 .site-nav a{text-decoration:none}
 .site-nav a[aria-current="page"]{font-weight:700}
 .social{display:flex;gap:20px;justify-content:flex-end}
@@ -37,7 +37,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 @media (max-width:900px){.site-header{grid-template-columns:1fr auto}.brand{text-align:left;grid-row:1}.social{grid-row:1;grid-column:2}.site-nav{grid-column:1 / -1}}
 
 /* Hero: Hanami se arma punto por punto */
-.hero{padding-top:8px}
+.hero{padding-top:0}
 .hero-stage{position:relative;margin:0;width:100%;aspect-ratio:2327/929;background:var(--paper)}
 .hero-stage img,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-stage img{opacity:0;transition:opacity .8s ease}
@@ -45,13 +45,14 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 /* fundido lento y superpuesto: la foto aparece debajo y recién después se van los puntos digitales */
 .hero-stage.is-done img{opacity:1;transition:opacity 2.4s cubic-bezier(.45,0,.25,1)}
 .hero-stage.is-done canvas{opacity:0;transition:opacity 2.2s cubic-bezier(.45,0,.25,1) .9s}
-.hero-bar{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;padding-top:24px;padding-bottom:40px}
-.hero-title{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
-.hero-title.is-visible{opacity:1;transform:none}
-.hero-title h1{font-size:clamp(44px,6.2vw,84px);line-height:1;margin-top:10px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.hero-meta p{margin:0;font-size:14px;color:var(--muted)}
-.hero-meta em{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.hero-head{padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(28px,3.5vw,48px)}
+.hero-head h1{font-size:clamp(48px,6.4vw,88px);line-height:1}
+.lede{margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
+.hero-caption{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:16px}
+.hero-caption p{margin:0;font-size:14px;color:var(--muted)}
+.hero-caption em{font-family:var(--serif);font-size:17px;color:var(--ink)}
+.btn-text{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 14px var(--sans);cursor:pointer;text-underline-offset:4px}
+.btn-text:hover{text-decoration:underline}
 .btn-ghost{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
 
@@ -108,7 +109,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   .section-head h2{font-size:44px}
   .process{height:200vh}
 }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero-title,.hero-stage img,.hero-stage canvas{transition:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero-stage img,.hero-stage canvas{transition:none} }
 </style>
 </head>
 <body>
@@ -131,21 +132,24 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 <main>
   <!-- A · Hanami se arma punto por punto -->
   <section class="hero" aria-label="Hanami">
-    <div class="wrap hero-bar">
-      <div class="hero-title is-visible" id="heroTitle">
-        <p class="eyebrow">Artista visual · Diseñadora de experiencias</p>
-        <h1>Me gustan <em>los puntos.</em></h1>
-      </div>
-      <div class="hero-meta">
-        <p><em>Hanami</em> · Tinta sobre papel · [AÑO]</p>
-        <button class="btn-ghost" type="button" id="heroReplay">Ver cómo se arma</button>
-      </div>
+    <!-- 1 · Quién es: título y bajada -->
+    <div class="wrap hero-head">
+      <h1>Me gustan <em>los puntos.</em></h1>
+      <p class="lede">Artista visual y diseñadora de experiencias. Mendoza, Argentina.</p>
     </div>
-    <!-- la obra ocupa todo el ancho de la ventana -->
+    <!-- 2 · La obra, a todo el ancho de la ventana -->
     <figure class="hero-stage" id="heroStage">
       <img id="heroImg" src="img/hanami.jpg?v=3" width="2000" height="798" alt="Hanami: flores y hojas dibujadas en puntillismo con tinta negra">
       <canvas id="hero" aria-hidden="true"></canvas>
     </figure>
+    <!-- 3 · El pie de la obra, discreto -->
+    <div class="wrap hero-caption">
+      <p><em>Hanami</em> · Tinta sobre papel · [AÑO]</p>
+      <button class="btn-text" type="button" id="heroReplay">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
+        Ver cómo se arma
+      </button>
+    </div>
   </section>
 
   <!-- Manifiesto -->
@@ -154,7 +158,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     <div>
       <!-- BORRADOR: reemplazar por tu texto -->
       <p class="big">Un punto solo no dice nada. Miles, en el lugar justo, dibujan una montaña.</p>
-      <p class="body">Dibujo con tinta negra, punto por punto, y diseño experiencias digitales. Los dos oficios se parecen: muchas decisiones chicas que, juntas, cambian cómo alguien mira algo. Mendoza, Argentina.</p>
+      <p class="body">Dibujo con tinta negra, punto por punto, y diseño experiencias digitales. Los dos oficios se parecen: muchas decisiones chicas que, juntas, cambian cómo alguien mira algo.</p>
     </div>
   </section>
 
@@ -280,7 +284,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   const stage = document.getElementById('heroStage');
   const hero = document.getElementById('hero');
   const img = document.getElementById('heroImg');
-  const title = document.getElementById('heroTitle');
   const WAIT = 1.0, SWEEP = 1.1, JITTER = 0.6, TRAVEL = 1.6;   // segundos
   let H, count, SX, SY, DELAY, t0 = null, raf = 0, done = false, crossing = false, perf;
 
