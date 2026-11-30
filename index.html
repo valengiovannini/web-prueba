@@ -27,19 +27,22 @@ a{color:var(--ink)} a:hover{color:#3B46A3}
 h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 
 .site-header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 32px;align-items:center;padding-top:28px;padding-bottom:12px}
-.brand{font-family:var(--sans);font-weight:700;font-size:22px;line-height:30px;letter-spacing:0;text-decoration:none;text-align:center}
+.brand{display:flex;flex-direction:column;align-items:center;font-family:var(--sans);font-weight:700;font-size:22px;line-height:30px;letter-spacing:0;text-decoration:none;text-align:center}
+/* bajada pegada al nombre: forman un solo bloque */
+.brand-sub{font-weight:400;font-size:13px;line-height:16px;letter-spacing:.01em;color:var(--muted)}
 .site-nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--serif);font-size:clamp(18px,1.6vw,22px)}
 .site-nav a{text-decoration:none}
 .site-nav a[aria-current="page"]{font-weight:700}
 .social{display:flex;gap:20px;justify-content:flex-end}
 .social a{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center}
 .header-line{border:0;border-top:1px solid var(--line);margin:0}
-@media (max-width:900px){.site-header{grid-template-columns:1fr auto}.brand{text-align:left;grid-row:1}.social{grid-row:1;grid-column:2}.site-nav{grid-column:1 / -1}}
+@media (max-width:900px){.site-header{grid-template-columns:1fr auto}.brand{text-align:left;align-items:flex-start;grid-row:1}.social{grid-row:1;grid-column:2}.site-nav{grid-column:1 / -1}}
 /* Celular: el menú se pliega detrás de un botón para no competir con el título */
 .menu-toggle{display:none}
 @media (max-width:760px){
   .site-header{grid-template-columns:1fr auto auto;gap:0 4px;padding-top:16px;padding-bottom:8px}
-  .brand{font-size:clamp(16px,4.8vw,19px);line-height:26px;white-space:nowrap}
+  .brand{align-items:flex-start;font-size:clamp(16px,4.8vw,19px);line-height:24px;white-space:nowrap}
+  .brand-sub{font-size:11.5px;line-height:14px}
   .social{gap:0}
   .social svg{width:20px;height:20px}
   .menu-toggle{grid-row:1;grid-column:3;display:inline-flex;align-items:center;justify-content:flex-end;width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 19px var(--serif);cursor:pointer}
@@ -138,7 +141,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     <a href="#arte-tecnologia">Arte + Tecnología</a>
     <a href="#contacto">Contacto</a>
   </nav>
-  <a class="brand" href="index.html">Valentina Giovannini</a>
+  <a class="brand" href="index.html">Valentina Giovannini<span class="brand-sub">Artista visual · Diseñadora de experiencias</span></a>
   <div class="social">
     <a href="https://linkedin.com/in/valengiovannini/" aria-label="LinkedIn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="4.2" height="13"/><circle cx="4.1" cy="4.4" r="2.4"/><path d="M9 9h4v1.9c.6-1.1 2-2.2 4.1-2.2 4.3 0 4.9 2.8 4.9 6.4V22h-4.2v-6.2c0-1.5 0-3.4-2.1-3.4s-2.5 1.6-2.5 3.3V22H9z"/></svg></a>
     <a href="https://instagram.com/valengiovannini" aria-label="Instagram"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -152,7 +155,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     <!-- 1 · Quién es: título y bajada -->
     <div class="wrap hero-head">
       <h1>Me gustan <em>los puntos.</em></h1>
-      <p class="lede">Artista visual y diseñadora de experiencias. Mendoza, Argentina.</p>
     </div>
     <!-- 2 · La obra, a todo el ancho de la ventana -->
     <figure class="hero-stage" id="heroStage">
@@ -161,19 +163,10 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     </figure>
     <!-- 3 · El pie de la obra, discreto -->
     <div class="wrap hero-caption">
-      <p><em>Hanami</em> · <span id="dotCount">33.629</span> puntos · Tinta sobre papel · [AÑO]</p>
+      <p><em>Hanami</em> · <span id="dotCount">33.629</span> puntos · Tinta sobre papel · 2016</p>
     </div>
   </section>
 
-  <!-- Manifiesto -->
-  <section id="sobre-mi" class="wrap manifesto">
-    <p class="eyebrow">Manifiesto</p>
-    <div>
-      <!-- BORRADOR: reemplazar por tu texto -->
-      <p class="big">Un punto solo no dice nada. Miles, en el lugar justo, dibujan una montaña.</p>
-      <p class="body">Dibujo con tinta negra, punto por punto, y diseño experiencias digitales. Los dos oficios se parecen: muchas decisiones chicas que, juntas, cambian cómo alguien mira algo.</p>
-    </div>
-  </section>
 
 
   <!-- Obras destacadas -->
