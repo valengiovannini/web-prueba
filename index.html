@@ -61,16 +61,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 .manifesto .big{margin:0;font-family:var(--serif);font-size:clamp(32px,4vw,44px);line-height:1.15}
 .manifesto .body{margin:28px 0 0;max-width:640px;color:var(--ink-2)}
 
-/* Proceso (scroll) */
-.process{background:var(--ink);color:var(--paper);height:240vh}
-.process-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.process-grid{display:flex;flex-wrap:wrap;gap:56px;align-items:center;width:100%}
-.process-canvas{flex:999 1 560px;min-width:0;background:var(--paper);border-radius:6px;aspect-ratio:2327/929}
-.process-canvas canvas{display:block;width:100%;height:100%}
-.process-copy{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.process-copy .eyebrow{color:#C9CCE6}
-.process-copy p{margin:0;color:#E4E1F0}
-.bar{height:2px;background:rgba(243,238,227,.25)} .bar span{display:block;height:100%;width:0;background:var(--paper)}
 
 /* Obras */
 .section{padding-top:112px;padding-bottom:40px}
@@ -106,7 +96,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   .wrap{padding:0 20px}
   .manifesto{grid-template-columns:1fr;gap:16px;padding-top:72px}
   .section-head h2{font-size:44px}
-  .process{height:200vh}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero-stage img,.hero-stage canvas{transition:none} }
 </style>
@@ -161,20 +150,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     </div>
   </section>
 
-  <!-- B · Los puntos que llevó (avanza con el scroll) -->
-  <section class="process" id="process" aria-label="Cómo se hace una obra">
-    <div class="process-sticky">
-      <div class="wrap process-grid">
-        <div class="process-canvas"><canvas id="processCanvas" role="img" aria-label="Hanami construyéndose punto por punto"></canvas></div>
-        <div class="process-copy">
-          <p class="eyebrow">Cómo se hace una obra</p>
-          <!-- Completá HORAS con el dato real de la obra -->
-          <p><em>Hanami</em> se dibuja a medida que bajás. En papel llevó [HORAS] horas de tinta.</p>
-          <div class="bar" aria-hidden="true"><span id="bar"></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Obras destacadas -->
   <section id="obras" class="wrap section">
@@ -380,33 +355,6 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   });
   new ResizeObserver(() => { if (done) drawFinal(); else if (H && Math.abs(hero.clientWidth - H.w) > 1) play(); }).observe(hero);
 
-  // ---- B · Proceso: Hanami se dibuja con el scroll ----
-  const section = document.getElementById('process');
-  const pc = document.getElementById('processCanvas');
-  const bar = document.getElementById('bar');
-  document.getElementById('dotCount').textContent = N.toLocaleString('es-AR');   // cantidad de puntos de Hanami, junto al título
-  let P, prog = 0;
-
-  function drawProcess(){
-    if (!P) return;
-    const {ctx, w, h} = P, n = Math.round(prog * N);
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = INK;
-    drawDots(ctx, w, h, n, i => PX[i]*w, i => PY[i]*h, 1);
-    bar.style.width = (prog*100).toFixed(1) + '%';
-  }
-  function setupProcess(){ P = fit(pc); drawProcess(); }
-  let ticking = false;
-  function onScroll(){
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      const r = section.getBoundingClientRect(), vh = innerHeight;
-      prog = Math.max(0, Math.min(1, -r.top / (r.height - vh)));
-      drawProcess(); ticking = false;
-    });
-  }
-  setupProcess(); onScroll();
-  new ResizeObserver(setupProcess).observe(pc);
-  addEventListener('scroll', onScroll, {passive: true});
 })();
 </script>
 </body>
