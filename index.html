@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentina Giovannini — Artista visual y diseñadora de experiencias</title>
+<meta name="description" content="Puntillismo en tinta negra y diseño de experiencias. Mendoza, Argentina.">
+<!-- Adobe Caslon Pro y Aller (Web Project de Adobe Fonts) -->
+<link rel="stylesheet" href="https://use.typekit.net/vqn2bfj.css">
+<style>
+:root{
+  /* Colores tomados de tu Adobe Portfolio */
+  --ink:#2B2E7F;      /* índigo de logo y menú: confirmalo con el selector de color de Portfolio */
+  --ink-2:#3A3D86; --muted:#55589A;
+  --paper:#FEFDF8;    /* fondo de colección */
+  --paper-2:#F3F0E5; --line:#E2DED1;
+  --overlay:rgba(43,46,127,.72);  /* velo índigo al pasar sobre una obra */
+  --serif:adobe-caslon-pro,Georgia,serif;   /* menú y títulos */
+  --sans:aller,'Trebuchet MS',system-ui,sans-serif;             /* logo y textos */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--ink)} a:hover{color:#3B46A3}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.eyebrow{margin:0;font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0}
+
+.site-header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 32px;align-items:center;padding-top:32px;padding-bottom:32px}
+.brand{font-family:var(--sans);font-weight:700;font-size:22px;line-height:30px;letter-spacing:0;text-decoration:none;text-align:center}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--serif);font-size:clamp(20px,1.9vw,26px)}
+.site-nav a{text-decoration:none}
+.site-nav a[aria-current="page"]{font-weight:700}
+.social{display:flex;gap:20px;justify-content:flex-end}
+.social a{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center}
+.header-line{border:0;border-top:1px solid var(--line);margin:0}
+@media (max-width:900px){.site-header{grid-template-columns:1fr auto}.brand{text-align:left;grid-row:1}.social{grid-row:1;grid-column:2}.site-nav{grid-column:1 / -1}}
+
+/* Hero: Hanami se arma punto por punto */
+.hero{padding-top:40px}
+.hero-stage{position:relative;margin:0;aspect-ratio:2367/929;background:var(--paper)}
+.hero-stage img,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-stage img{opacity:0;mix-blend-mode:multiply;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
+.hero-stage canvas{transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
+.hero-stage.is-done img{opacity:1}
+.hero-stage.is-done canvas{opacity:0}
+.hero-bar{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;padding-top:32px}
+.hero-title{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease}
+.hero-title.is-visible{opacity:1;transform:none}
+.hero-title h1{font-size:clamp(44px,6.2vw,84px);line-height:1;margin-top:10px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.hero-meta p{margin:0;font-size:14px;color:var(--muted)}
+.hero-meta em{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.btn-ghost{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* Manifiesto */
+.manifesto{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding-top:120px;padding-bottom:96px}
+.manifesto .big{margin:0;font-family:var(--serif);font-size:clamp(32px,4vw,44px);line-height:1.15}
+.manifesto .body{margin:28px 0 0;max-width:640px;color:var(--ink-2)}
+
+/* Proceso (scroll) */
+.process{background:var(--ink);color:var(--paper);height:240vh}
+.process-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.process-grid{display:flex;flex-wrap:wrap;gap:56px;align-items:center;width:100%}
+.process-canvas{flex:999 1 560px;min-width:0;background:var(--paper);border-radius:6px;aspect-ratio:2367/929}
+.process-canvas canvas{display:block;width:100%;height:100%}
+.process-copy{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.process-copy .eyebrow{color:#C9CCE6}
+.counter{margin:0;font-variant-numeric:tabular-nums;font-family:var(--sans);font-size:clamp(44px,6vw,64px);line-height:1;font-weight:500}
+.process-copy p{margin:0;color:#E4E1F0}
+.bar{height:2px;background:rgba(243,238,227,.25)} .bar span{display:block;height:100%;width:0;background:var(--paper)}
+
+/* Obras */
+.section{padding-top:112px;padding-bottom:40px}
+.section-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:40px}
+.section-head h2{font-size:56px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:6px;background-color:var(--paper-2);background-image:radial-gradient(var(--ink) 1px,transparent 1.6px);background-size:10px 10px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;background:var(--overlay);color:#FEFDF8;opacity:0;transition:opacity .3s ease}
+.veil strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.1}
+.veil em{font-family:var(--serif);font-size:22px}
+.card:hover .veil,.card:focus-visible .veil{opacity:1}
+.caption{display:none}
+.card-title{margin:0;font-family:var(--serif);font-size:26px;line-height:1.1}
+.card-meta{margin:4px 0 0;font-size:15px;color:var(--muted)}
+@media (hover:none){.veil{display:none}.caption{display:block}}
+
+/* Arte + Tecnología */
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.lab{background:var(--paper);padding:32px;display:flex;flex-direction:column;gap:12px}
+.lab .tag{margin:0;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.lab h3{margin:0;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.lab p{margin:0;font-size:16px;color:var(--ink-2)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);margin-top:112px}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end;padding-top:64px;padding-bottom:64px}
+.site-footer .big{margin:0;font-family:var(--serif);font-size:48px;line-height:1}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:500}
+
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .manifesto{grid-template-columns:1fr;gap:16px;padding-top:72px}
+  .section-head h2{font-size:44px}
+  .process{height:200vh}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero-title,.hero-stage img,.hero-stage canvas{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <nav class="site-nav" aria-label="Principal">
+    <a href="#obras">Obras</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="#arte-tecnologia">Arte + Tecnología</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="brand" href="index.html">Valentina Giovannini</a>
+  <div class="social">
+    <a href="https://linkedin.com/in/valengiovannini/" aria-label="LinkedIn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="4.2" height="13"/><circle cx="4.1" cy="4.4" r="2.4"/><path d="M9 9h4v1.9c.6-1.1 2-2.2 4.1-2.2 4.3 0 4.9 2.8 4.9 6.4V22h-4.2v-6.2c0-1.5 0-3.4-2.1-3.4s-2.5 1.6-2.5 3.3V22H9z"/></svg></a>
+    <a href="https://instagram.com/valengiovannini" aria-label="Instagram"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+</header>
+<hr class="header-line">
+
+<main>
+  <!-- A · Hanami se arma punto por punto -->
+  <section class="wrap hero" aria-label="Hanami">
+    <figure class="hero-stage" id="heroStage">
+      <img id="heroImg" src="img/hanami.jpg" width="2000" height="785" alt="Hanami: flores y hojas dibujadas en puntillismo con tinta negra">
+      <canvas id="hero" aria-hidden="true"></canvas>
+    </figure>
+    <div class="hero-bar">
+      <div class="hero-title" id="heroTitle">
+        <p class="eyebrow">Artista visual · Diseñadora de experiencias</p>
+        <h1>Me gustan <em>los puntos.</em></h1>
+      </div>
+      <div class="hero-meta">
+        <p><em>Hanami</em> · Tinta sobre papel · [AÑO]</p>
+        <button class="btn-ghost" type="button" id="heroReplay">Ver cómo se arma</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifiesto -->
+  <section id="sobre-mi" class="wrap manifesto">
+    <p class="eyebrow">Manifiesto</p>
+    <div>
+      <!-- BORRADOR: reemplazar por tu texto -->
+      <p class="big">Un punto solo no dice nada. Miles, en el lugar justo, dibujan una montaña.</p>
+      <p class="body">Dibujo con tinta negra, punto por punto, y diseño experiencias digitales. Los dos oficios se parecen: muchas decisiones chicas que, juntas, cambian cómo alguien mira algo. Mendoza, Argentina.</p>
+    </div>
+  </section>
+
+  <!-- B · Los puntos que llevó (avanza con el scroll) -->
+  <section class="process" id="process" aria-label="Cómo se hace una obra">
+    <div class="process-sticky">
+      <div class="wrap process-grid">
+        <div class="process-canvas"><canvas id="processCanvas" role="img" aria-label="Hanami construyéndose punto por punto"></canvas></div>
+        <div class="process-copy">
+          <p class="eyebrow">Cómo se hace una obra</p>
+          <p class="counter" id="counter">0</p>
+          <!-- Completá CANTIDAD y HORAS con los datos reales de la obra -->
+          <p>de <span id="total">0</span> puntos, tomados uno por uno del escaneo de <em>Hanami</em>. En papel llevó [HORAS] horas de tinta.</p>
+          <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Obras destacadas -->
+  <section id="obras" class="wrap section">
+    <div class="section-head">
+      <h2>Obras</h2>
+      <a href="catalogo.html">Ver catálogo →</a>
+    </div>
+    <div class="cards">
+      <a class="card" href="catalogo.html" aria-label="Retrato del Aconcagua, 2023">
+        <div class="thumb"><!-- <img src="img/retrato-aconcagua.jpg" alt="Retrato del Aconcagua, puntillismo en tinta"> --><span class="veil" aria-hidden="true"><strong>Retrato del Aconcagua</strong><em>2023</em></span></div>
+        <div class="caption"><p class="card-title">Retrato del Aconcagua</p><p class="card-meta">2023 · Tinta sobre papel</p></div>
+      </a>
+      <a class="card" href="catalogo.html" aria-label="Por andar tan rápido, 2024">
+        <div class="thumb"><!-- <img src="img/por-andar-tan-rapido.jpg" alt="Por andar tan rápido"> --><span class="veil" aria-hidden="true"><strong>Por andar tan rápido</strong><em>2024</em></span></div>
+        <div class="caption"><p class="card-title">Por andar tan rápido</p><p class="card-meta">2024 · Tinta sobre papel</p></div>
+      </a>
+      <a class="card" href="catalogo.html" aria-label="Lover's eye, 2023">
+        <div class="thumb"><!-- <img src="img/lovers-eye.jpg" alt="Lover's eye"> --><span class="veil" aria-hidden="true"><strong>Lover's eye</strong><em>2023</em></span></div>
+        <div class="caption"><p class="card-title">Lover's eye</p><p class="card-meta">2023 · Serie</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Arte + Tecnología -->
+  <section id="arte-tecnologia" class="wrap section">
+    <p class="eyebrow" style="margin-bottom:12px">Donde se cruzan el arte y el diseño de experiencias</p>
+    <div class="section-head"><h2>Arte + Tecnología</h2></div>
+    <div class="labs">
+      <article class="lab">
+        <p class="tag">Lámina + NFC</p>
+        <h3>Carrito de golosinas</h3>
+        <p>Una lámina en puntillismo con un sticker NFC: al acercar el celular se abre una experiencia para jugar.</p>
+      </article>
+      <article class="lab">
+        <p class="tag">Video mapping</p>
+        <h3>Puntos proyectados</h3>
+        <p>Obras llevadas a la proyección sobre espacios y superficies, para fiestas y eventos.</p>
+      </article>
+      <article class="lab">
+        <p class="tag">Animación</p>
+        <h3>Stop motion en puntos</h3>
+        <p>Cuadros clave dibujados a mano en tinta y los intermedios armados moviendo los puntos.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto" class="site-footer">
+  <div class="wrap">
+    <p class="big">¿Hablamos?</p>
+    <div class="links">
+      <a href="https://instagram.com/valengiovannini">Instagram @valengiovannini</a>
+      <a href="https://linkedin.com/in/valengiovannini/">LinkedIn</a>
+      <a href="mailto:[TU EMAIL]">[TU EMAIL]</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/hanami-puntos.js"></script>
+<script>
+(() => {
+  const INK = '#1E1E24';                 // tono de la tinta del escaneo
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Puntos de Hanami (detectados del escaneo) ----
+  const SRC = window.HANAMI_PUNTOS;
+  const bin = atob(SRC.data), N = SRC.n;
+  const PX = new Float32Array(N), PY = new Float32Array(N), PS = new Float32Array(N);
+  for (let i = 0, o = 0; i < N; i++, o += 5){
+    PX[i] = (bin.charCodeAt(o) | bin.charCodeAt(o+1) << 8) / SRC.w;
+    PY[i] = (bin.charCodeAt(o+2) | bin.charCodeAt(o+3) << 8) / SRC.h;
+    PS[i] = bin.charCodeAt(o+4) / 255;
+  }
+
+  function fit(canvas){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.max(1, Math.round(w*dpr)); canvas.height = Math.max(1, Math.round(h*dpr));
+    const ctx = canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {ctx, w, h};
+  }
+  // radio en px de pantalla: proporcional al tamaño de la obra, con un mínimo para que se vean
+  const radius = (w, s) => Math.max(0.55, (1.0 + s*1.3) * w / SRC.w);
+  // los puntos se agrupan en 4 tonos según la intensidad de la tinta
+  const BANDS = [[],[],[],[]];
+  for (let i = 0; i < N; i++) BANDS[Math.min(3, (PS[i]*4) | 0)].push(i);
+  const BAND_ALPHA = [0.72, 0.82, 0.92, 1];
+
+  function drawDots(ctx, w, h, count, posX, posY, alphaMul){
+    for (let b = 0; b < 4; b++){
+      const list = BANDS[b];
+      ctx.globalAlpha = BAND_ALPHA[b] * alphaMul;
+      ctx.beginPath();
+      for (let j = 0; j < list.length; j++){
+        const i = list[j]; if (i >= count) continue;
+        const x = posX(i), y = posY(i), r = radius(w, PS[i]);
+        if (r < 0.9) ctx.rect(x - r, y - r, r*2, r*2);   // puntos chiquitos: un cuadradito alcanza y es más rápido
+        else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- A · Entrada: los puntos dispersos viajan a su lugar y se funden con la obra ----
+  const stage = document.getElementById('heroStage');
+  const hero = document.getElementById('hero');
+  const img = document.getElementById('heroImg');
+  const title = document.getElementById('heroTitle');
+  const WAIT = 1.0, SWEEP = 1.1, JITTER = 0.6, TRAVEL = 1.6;   // segundos
+  let H, count, SX, SY, DELAY, t0 = null, raf = 0, done = false, perf;
+
+  const ease = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;   // easeInOutCubic
+
+  function prepare(){
+    H = fit(hero);
+    count = H.w < 700 ? Math.round(N * 0.45) : N;     // en pantallas chicas, menos puntos (se verían encimados)
+    let s = 11; const rnd = () => (s = (s*16807) % 2147483647, (s-1)/2147483646);
+    SX = new Float32Array(count); SY = new Float32Array(count); DELAY = new Float32Array(count);
+    for (let i = 0; i < count; i++){
+      // punto de partida: disperso, pero sin perder del todo la huella de la obra
+      SX[i] = PX[i] + (rnd()*1.1 - 0.05 - PX[i]) * 0.8;
+      SY[i] = PY[i] + (rnd()*1.2 - 0.1 - PY[i]) * 0.85;
+      DELAY[i] = WAIT + PX[i]*SWEEP + rnd()*JITTER;   // barrido de izquierda a derecha, como una brisa
+    }
+  }
+
+  const OUT = 1.1;                                   // al repetir: lo que tardan en dispersarse
+  let replaying = false;
+  const K = new Float32Array(N);
+  function frame(now){
+    if (t0 === null){ t0 = now; perf = {last: now, sum: 0, n: 0, checked: replaying}; }
+    const t = (now - t0) / 1000, {ctx, w, h} = H, base = replaying ? OUT - WAIT + 0.35 : 0;
+    // si la compu va lenta, mientras los puntos todavía están quietos se usan menos (no se nota en la nube)
+    if (!perf.checked){
+      if (perf.n++ > 0) perf.sum += now - perf.last;
+      perf.last = now;
+      if (t > 0.8){ perf.checked = true; if (perf.sum / (perf.n - 1) > 22) count = Math.round(count * 0.55); }
+    }
+    for (let i = 0; i < count; i++){
+      K[i] = (replaying && t < OUT)
+        ? 1 - ease(Math.min(1, t / OUT))                                   // se desarma
+        : ease(Math.min(1, Math.max(0, (t - base - DELAY[i]) / TRAVEL)));  // se arma
+    }
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = INK;
+    drawDots(ctx, w, h, count,
+      i => (SX[i] + (PX[i] - SX[i]) * K[i]) * w,
+      i => (SY[i] + (PY[i] - SY[i]) * K[i]) * h,
+      replaying ? 1 : Math.min(1, t / 0.6));
+    if (t < base + WAIT + SWEEP + JITTER + TRAVEL + 0.15){ raf = requestAnimationFrame(frame); return; }
+    finish();
+  }
+
+  function finish(){
+    done = true;
+    stage.classList.add('is-done');                  // la foto real aparece y los puntos digitales se funden
+    setTimeout(() => title.classList.add('is-visible'), reduceMotion ? 0 : 500);
+  }
+
+  function play(again){
+    cancelAnimationFrame(raf);
+    done = false; t0 = null; replaying = !!again;
+    stage.classList.remove('is-done'); title.classList.remove('is-visible');
+    prepare();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function drawFinal(){                               // estado final dibujado, por si cambia el tamaño
+    H = fit(hero); const {ctx, w, h} = H; ctx.clearRect(0,0,w,h); ctx.fillStyle = INK;
+    drawDots(ctx, w, h, N, i => PX[i]*w, i => PY[i]*h, 1);
+  }
+
+  document.getElementById('heroReplay').addEventListener('click', () => {
+    if (reduceMotion) return;
+    // los puntos digitales reaparecen sobre la obra, se dispersan y se vuelven a armar
+    cancelAnimationFrame(raf); drawFinal();
+    stage.classList.remove('is-done'); title.classList.remove('is-visible');
+    setTimeout(() => play(true), 1100);
+  });
+
+  const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  ready.then(() => {
+    if (reduceMotion){ drawFinal(); finish(); return; }
+    play();
+  });
+  new ResizeObserver(() => { if (done) drawFinal(); else if (H && Math.abs(hero.clientWidth - H.w) > 1) play(); }).observe(hero);
+
+  // ---- B · Proceso: Hanami se dibuja con el scroll ----
+  const section = document.getElementById('process');
+  const pc = document.getElementById('processCanvas');
+  const counter = document.getElementById('counter'), bar = document.getElementById('bar');
+  document.getElementById('total').textContent = N.toLocaleString('es-AR');
+  let P, prog = 0;
+
+  function drawProcess(){
+    if (!P) return;
+    const {ctx, w, h} = P, n = Math.round(prog * N);
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = INK;
+    drawDots(ctx, w, h, n, i => PX[i]*w, i => PY[i]*h, 1);
+    counter.textContent = n.toLocaleString('es-AR');
+    bar.style.width = (prog*100).toFixed(1) + '%';
+  }
+  function setupProcess(){ P = fit(pc); drawProcess(); }
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const r = section.getBoundingClientRect(), vh = innerHeight;
+      prog = Math.max(0, Math.min(1, -r.top / (r.height - vh)));
+      drawProcess(); ticking = false;
+    });
+  }
+  setupProcess(); onScroll();
+  new ResizeObserver(setupProcess).observe(pc);
+  addEventListener('scroll', onScroll, {passive: true});
+})();
+</script>
+</body>
+</html>
