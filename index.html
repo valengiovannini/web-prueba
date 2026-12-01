@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valentina Giovannini — Artista visual y diseñadora de experiencias</title>
+<script>
+  // Al entrar, solo se ven los puntos; el resto aparece cuando Hanami termina de armarse.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('intro');
+    setTimeout(() => document.documentElement.classList.remove('intro'), 7000);   // por las dudas, nunca queda oculto
+  }
+</script>
 <meta name="description" content="Puntillismo en tinta negra y diseño de experiencias. Mendoza, Argentina.">
 <!-- Adobe Caslon Pro y Aller (Web Project de Adobe Fonts) -->
 <link rel="stylesheet" href="https://use.typekit.net/vqn2bfj.css">
@@ -79,7 +86,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 
 
 /* Obras */
-.section{padding-top:112px;padding-bottom:40px}
+.section{padding-top:64px;padding-bottom:40px}
 .section-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:40px}
 .section-head h2{font-size:56px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
@@ -95,6 +102,17 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 .card-meta{margin:4px 0 0;font-size:15px;color:var(--muted)}
 @media (hover:none){.veil{display:none}.caption{display:block}}
 
+/* Entrada: protagonismo de los puntos; el resto aparece después, de arriba hacia abajo */
+.site-header,.hero-head,.hero-caption,#obras,.site-footer{transition:opacity 1.2s ease}
+.site-header{transition-delay:.1s}.hero-head{transition-delay:.35s}.hero-caption{transition-delay:.9s}#obras,.site-footer{transition-delay:1.2s}
+html.intro .site-header,html.intro .hero-head,html.intro .hero-caption,html.intro #obras,html.intro .site-footer{opacity:0;transition:none}
+/* Obras: grilla como en Adobe Portfolio */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.work{position:relative;display:block;text-decoration:none}
+.work .thumb{aspect-ratio:1.28}
+.work:hover .veil,.work:focus-visible .veil{opacity:1}
+@media (max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:560px){.works{grid-template-columns:1fr;gap:28px}}
 /* Arte + Tecnología */
 .labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .lab{background:var(--paper);padding:32px;display:flex;flex-direction:column;gap:12px}
@@ -103,9 +121,9 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 .lab p{margin:0;font-size:16px;color:var(--ink-2)}
 
 /* Footer */
-.site-footer{border-top:1px solid var(--line);margin-top:112px}
+.site-footer{border-top:1px solid var(--line);margin-top:96px}
 .site-footer .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end;padding-top:64px;padding-bottom:64px}
-.site-footer .big{margin:0;font-family:var(--serif);font-size:48px;line-height:1}
+.site-footer .big{margin:0;font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1}
 .links{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:500}
 
 @media (max-width:760px){
@@ -126,20 +144,18 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   .section-head h2{font-size:36px}
   .card-title{font-size:22px}
   .lab h3{font-size:24px}
-  .site-footer .big{font-size:36px}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero-stage img,.hero-stage canvas{transition:none} }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header class="wrap site-header">
   <nav class="site-nav" id="menu" aria-label="Principal">
-    <a href="#obras">Obras</a>
-    <a href="#sobre-mi">Sobre mí</a>
+    <a href="index.html#obras" aria-current="page">Obras</a>
+    <a href="sobre-mi.html">Sobre mí</a>
     <a href="catalogo.html">Catálogo</a>
-    <a href="#arte-tecnologia">Arte + Tecnología</a>
-    <a href="#contacto">Contacto</a>
+    <a href="contacto.html">Contacto</a>
   </nav>
   <a class="brand" href="index.html">Valentina Giovannini<span class="brand-sub">Artista visual · Diseñadora de experiencias</span></a>
   <div class="social">
@@ -169,59 +185,68 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 
 
 
-  <!-- Obras destacadas -->
-  <section id="obras" class="wrap section">
-    <div class="section-head">
-      <h2>Obras</h2>
-      <a href="catalogo.html">Ver catálogo →</a>
-    </div>
-    <div class="cards">
-      <a class="card" href="catalogo.html" aria-label="Retrato del Aconcagua, 2023">
-        <div class="thumb"><!-- <img src="img/retrato-aconcagua.jpg" alt="Retrato del Aconcagua, puntillismo en tinta"> --><span class="veil" aria-hidden="true"><strong>Retrato del Aconcagua</strong><em>2023</em></span></div>
-        <div class="caption"><p class="card-title">Retrato del Aconcagua</p><p class="card-meta">2023 · Tinta sobre papel</p></div>
+  <!-- Obras: la grilla de siempre -->
+  <section id="obras" class="wrap section" aria-label="Obras">
+    <div class="works">
+      <a class="work" href="mis-lugares/" aria-label="Lugares (serie), 2019">
+        <div class="thumb"><img src="img/obras/mis-lugares/1.jpg" alt="Lugares (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Lugares (serie)</strong><em>2019</em></span></div>
+        <div class="caption"><p class="card-title">Lugares (serie)</p><p class="card-meta">2019</p></div>
       </a>
-      <a class="card" href="catalogo.html" aria-label="Por andar tan rápido, 2024">
-        <div class="thumb"><!-- <img src="img/por-andar-tan-rapido.jpg" alt="Por andar tan rápido"> --><span class="veil" aria-hidden="true"><strong>Por andar tan rápido</strong><em>2024</em></span></div>
-        <div class="caption"><p class="card-title">Por andar tan rápido</p><p class="card-meta">2024 · Tinta sobre papel</p></div>
+      <a class="work" href="haiku/" aria-label="Haiku (serie), 2021">
+        <div class="thumb"><img src="img/obras/haiku/1.jpg" alt="Haiku (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Haiku (serie)</strong><em>2021</em></span></div>
+        <div class="caption"><p class="card-title">Haiku (serie)</p><p class="card-meta">2021</p></div>
       </a>
-      <a class="card" href="catalogo.html" aria-label="Lover's eye, 2023">
-        <div class="thumb"><!-- <img src="img/lovers-eye.jpg" alt="Lover's eye"> --><span class="veil" aria-hidden="true"><strong>Lover's eye</strong><em>2023</em></span></div>
-        <div class="caption"><p class="card-title">Lover's eye</p><p class="card-meta">2023 · Serie</p></div>
+      <a class="work" href="por-andar-tan-rapido/" aria-label="Por andar tan rápido, 2024">
+        <div class="thumb"><img src="img/obras/por-andar-tan-rapido/1.jpg" alt="Por andar tan rápido" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Por andar tan rápido</strong><em>2024</em></span></div>
+        <div class="caption"><p class="card-title">Por andar tan rápido</p><p class="card-meta">2024</p></div>
       </a>
-    </div>
-  </section>
-
-  <!-- Arte + Tecnología -->
-  <section id="arte-tecnologia" class="wrap section">
-    <p class="eyebrow" style="margin-bottom:12px">Donde se cruzan el arte y el diseño de experiencias</p>
-    <div class="section-head"><h2>Arte + Tecnología</h2></div>
-    <div class="labs">
-      <article class="lab">
-        <p class="tag">Lámina + NFC</p>
-        <h3>Carrito de golosinas</h3>
-        <p>Una lámina en puntillismo con un sticker NFC: al acercar el celular se abre una experiencia para jugar.</p>
-      </article>
-      <article class="lab">
-        <p class="tag">Video mapping</p>
-        <h3>Puntos proyectados</h3>
-        <p>Obras llevadas a la proyección sobre espacios y superficies, para fiestas y eventos.</p>
-      </article>
-      <article class="lab">
-        <p class="tag">Animación</p>
-        <h3>Stop motion en puntos</h3>
-        <p>Cuadros clave dibujados a mano en tinta y los intermedios armados moviendo los puntos.</p>
-      </article>
+      <a class="work" href="los-tilos/" aria-label="Tilos en otoño, 2021">
+        <div class="thumb"><img src="img/obras/los-tilos/1.jpg" alt="Tilos en otoño" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Tilos en otoño</strong><em>2021</em></span></div>
+        <div class="caption"><p class="card-title">Tilos en otoño</p><p class="card-meta">2021</p></div>
+      </a>
+      <a class="work" href="cordillera/" aria-label="Cordillera, 2019">
+        <div class="thumb"><img src="img/obras/cordillera/1.jpg" alt="Cordillera" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Cordillera</strong><em>2019</em></span></div>
+        <div class="caption"><p class="card-title">Cordillera</p><p class="card-meta">2019</p></div>
+      </a>
+      <a class="work" href="amor/" aria-label="Amor (mural), 2023">
+        <div class="thumb"><img src="img/obras/amor/1.jpg" alt="Amor (mural)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Amor (mural)</strong><em>2023</em></span></div>
+        <div class="caption"><p class="card-title">Amor (mural)</p><p class="card-meta">2023</p></div>
+      </a>
+      <a class="work" href="lovers-eye/" aria-label="Lover's eye (serie), 2023">
+        <div class="thumb"><img src="img/obras/lovers-eye/1.jpg" alt="Lover's eye (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Lover's eye (serie)</strong><em>2023</em></span></div>
+        <div class="caption"><p class="card-title">Lover's eye (serie)</p><p class="card-meta">2023</p></div>
+      </a>
+      <a class="work" href="el-lenguaje-de-las-flores/" aria-label="El lenguaje de las flores (serie), 2020">
+        <div class="thumb"><img src="img/obras/el-lenguaje-de-las-flores/1.jpg" alt="El lenguaje de las flores (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>El lenguaje de las flores (serie)</strong><em>2020</em></span></div>
+        <div class="caption"><p class="card-title">El lenguaje de las flores (serie)</p><p class="card-meta">2020</p></div>
+      </a>
+      <a class="work" href="el-aconcagua/" aria-label="Retrato del Aconcagua, 2023">
+        <div class="thumb"><img src="img/obras/el-aconcagua/1.jpg" alt="Retrato del Aconcagua" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Retrato del Aconcagua</strong><em>2023</em></span></div>
+        <div class="caption"><p class="card-title">Retrato del Aconcagua</p><p class="card-meta">2023</p></div>
+      </a>
+      <a class="work" href="el-tupungato/" aria-label="Retrato del Tupungato, 2020">
+        <div class="thumb"><img src="img/obras/el-tupungato/1.jpg" alt="Retrato del Tupungato" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Retrato del Tupungato</strong><em>2020</em></span></div>
+        <div class="caption"><p class="card-title">Retrato del Tupungato</p><p class="card-meta">2020</p></div>
+      </a>
+      <a class="work" href="todas-las-caras-de-la-luna-seran-nuestras/" aria-label="Todas las caras de la Luna serán nuestras, 2019">
+        <div class="thumb"><img src="img/obras/todas-las-caras-de-la-luna-seran-nuestras/1.jpg" alt="Todas las caras de la Luna serán nuestras" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Todas las caras de la Luna serán nuestras</strong><em>2019</em></span></div>
+        <div class="caption"><p class="card-title">Todas las caras de la Luna serán nuestras</p><p class="card-meta">2019</p></div>
+      </a>
+      <a class="work" href="flora-y-fauna/" aria-label="La prueba, 2020">
+        <div class="thumb"><img src="img/obras/flora-y-fauna/1.jpg" alt="La prueba" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>La prueba</strong><em>2020</em></span></div>
+        <div class="caption"><p class="card-title">La prueba</p><p class="card-meta">2020</p></div>
+      </a>
     </div>
   </section>
 </main>
 
-<footer id="contacto" class="site-footer">
+<footer class="site-footer">
   <div class="wrap">
-    <p class="big">¿Hablamos?</p>
+    <p class="big">I like dots :)</p>
     <div class="links">
-      <a href="https://instagram.com/valengiovannini">Instagram @valengiovannini</a>
+      <a href="https://instagram.com/valengiovannini">Instagram</a>
       <a href="https://linkedin.com/in/valengiovannini/">LinkedIn</a>
-      <a href="mailto:[TU EMAIL]">[TU EMAIL]</a>
+      <a href="#top">Volver arriba ↑</a>
     </div>
   </div>
 </footer>
@@ -358,6 +383,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   function finish(){
     done = true;
     stage.classList.add('is-done');                  // la foto real aparece y los puntos digitales se funden
+    document.documentElement.classList.remove('intro');   // y recién ahí aparece el resto de la página
   }
 
   function play(again){
