@@ -103,16 +103,26 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 @media (hover:none){.veil{display:none}.caption{display:block}}
 
 /* Entrada: protagonismo de los puntos; el resto aparece después, de arriba hacia abajo */
-.site-header,.hero-head,.hero-caption,#obras,.site-footer{transition:opacity 1.2s ease}
-.site-header{transition-delay:.1s}.hero-head{transition-delay:.35s}.hero-caption{transition-delay:.9s}#obras,.site-footer{transition-delay:1.2s}
-html.intro .site-header,html.intro .hero-head,html.intro .hero-caption,html.intro #obras,html.intro .site-footer{opacity:0;transition:none}
-/* Obras: grilla como en Adobe Portfolio */
-.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.work{position:relative;display:block;text-decoration:none}
-.work .thumb{aspect-ratio:1.28}
-.work:hover .veil,.work:focus-visible .veil{opacity:1}
-@media (max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-@media (max-width:560px){.works{grid-template-columns:1fr;gap:28px}}
+.site-header,.hero-head,.hero-caption,#seleccion,.site-footer{transition:opacity 1.2s ease}
+.site-header{transition-delay:.1s}.hero-head{transition-delay:.35s}.hero-caption{transition-delay:.9s}#seleccion,.site-footer{transition-delay:1.2s}
+html.intro .site-header,html.intro .hero-head,html.intro .hero-caption,html.intro #seleccion,html.intro .site-footer{opacity:0;transition:none}
+/* Obras: una por fila, a todo el ancho de la ventana, como Hanami */
+#seleccion.section{padding-left:0;padding-right:0;max-width:none}
+.works{display:flex;flex-direction:column;gap:clamp(56px,7vw,104px)}
+.work{display:block;text-decoration:none;color:var(--ink)}
+.work .thumb{aspect-ratio:16/9;border-radius:0}
+.work .thumb img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.work:hover .thumb img{transform:scale(1.02)}
+.work .veil{display:none}
+.work .caption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;max-width:1280px;margin:0 auto;padding:16px 40px 0}
+.work .card-title{font-size:clamp(24px,2.4vw,32px)}
+.work .card-meta{margin:0;font-size:15px}
+.work .card-meta::after{content:" →"}
+.work:hover .card-title{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media (max-width:760px){.work .thumb{aspect-ratio:4/5}.work .caption{padding:12px 20px 0}.work .card-title{font-size:22px}}
+@media (hover:none){.work .caption{display:flex}}
+.more{max-width:1280px;margin:clamp(48px,6vw,80px) auto 0;padding:0 40px;text-align:center;font-family:var(--serif);font-size:clamp(22px,2vw,26px)}
+.more a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:6px}
 /* Arte + Tecnología */
 .labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .lab{background:var(--paper);padding:32px;display:flex;flex-direction:column;gap:12px}
@@ -152,7 +162,7 @@ html.intro .site-header,html.intro .hero-head,html.intro .hero-caption,html.intr
 
 <header class="wrap site-header">
   <nav class="site-nav" id="menu" aria-label="Principal">
-    <a href="index.html#obras" aria-current="page">Obras</a>
+    <a href="obras.html">Obras</a>
     <a href="sobre-mi.html">Sobre mí</a>
     <a href="catalogo.html">Catálogo</a>
     <a href="contacto.html">Contacto</a>
@@ -186,57 +196,31 @@ html.intro .site-header,html.intro .hero-head,html.intro .hero-caption,html.intr
 
 
   <!-- Obras: la grilla de siempre -->
-  <section id="obras" class="wrap section" aria-label="Obras">
+  <!-- Selección: obras en tinta y proyectos de arte + tecnología, una por fila a todo el ancho -->
+  <section id="seleccion" class="wrap section" aria-label="Selección">
     <div class="works">
-      <a class="work" href="mis-lugares/" aria-label="Lugares (serie), 2019">
-        <div class="thumb"><img src="img/obras/mis-lugares/1.jpg" alt="Lugares (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Lugares (serie)</strong><em>2019</em></span></div>
-        <div class="caption"><p class="card-title">Lugares (serie)</p><p class="card-meta">2019</p></div>
+      <a class="work" href="el-aconcagua/">
+        <div class="thumb"><img src="img/obras/el-aconcagua/1.jpg" alt="Retrato del Aconcagua" loading="lazy" onerror="this.remove()"></div>
+        <div class="caption"><p class="card-title">Retrato del Aconcagua</p><p class="card-meta">Puntillismo · 2023</p></div>
       </a>
-      <a class="work" href="haiku/" aria-label="Haiku (serie), 2021">
-        <div class="thumb"><img src="img/obras/haiku/1.jpg" alt="Haiku (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Haiku (serie)</strong><em>2021</em></span></div>
-        <div class="caption"><p class="card-title">Haiku (serie)</p><p class="card-meta">2021</p></div>
+      <a class="work" href="todas-las-caras-de-la-luna-seran-nuestras/">
+        <div class="thumb"><img src="img/obras/todas-las-caras-de-la-luna-seran-nuestras/1.jpg" alt="Todas las caras de la Luna serán nuestras" loading="lazy" onerror="this.remove()"></div>
+        <div class="caption"><p class="card-title">Todas las caras de la Luna serán nuestras</p><p class="card-meta">Puntillismo · 2019</p></div>
       </a>
-      <a class="work" href="por-andar-tan-rapido/" aria-label="Por andar tan rápido, 2024">
-        <div class="thumb"><img src="img/obras/por-andar-tan-rapido/1.jpg" alt="Por andar tan rápido" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Por andar tan rápido</strong><em>2024</em></span></div>
-        <div class="caption"><p class="card-title">Por andar tan rápido</p><p class="card-meta">2024</p></div>
+      <a class="work" href="lovers-eye/">
+        <div class="thumb"><img src="img/obras/lovers-eye/1.jpg" alt="Lover's eye" loading="lazy" onerror="this.remove()"></div>
+        <div class="caption"><p class="card-title">Lover's eye</p><p class="card-meta">Serie en puntillismo · 2023</p></div>
       </a>
-      <a class="work" href="los-tilos/" aria-label="Tilos en otoño, 2021">
-        <div class="thumb"><img src="img/obras/los-tilos/1.jpg" alt="Tilos en otoño" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Tilos en otoño</strong><em>2021</em></span></div>
-        <div class="caption"><p class="card-title">Tilos en otoño</p><p class="card-meta">2021</p></div>
+      <a class="work" href="kiosko/">
+        <div class="thumb"><img src="img/obras/kiosko/1.jpg" alt="Kiosko" loading="lazy" onerror="this.remove()"></div>
+        <div class="caption"><p class="card-title">Kiosko</p><p class="card-meta">Lámina + NFC · 2026</p></div>
       </a>
-      <a class="work" href="cordillera/" aria-label="Cordillera, 2019">
-        <div class="thumb"><img src="img/obras/cordillera/1.jpg" alt="Cordillera" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Cordillera</strong><em>2019</em></span></div>
-        <div class="caption"><p class="card-title">Cordillera</p><p class="card-meta">2019</p></div>
-      </a>
-      <a class="work" href="amor/" aria-label="Amor (mural), 2023">
-        <div class="thumb"><img src="img/obras/amor/1.jpg" alt="Amor (mural)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Amor (mural)</strong><em>2023</em></span></div>
-        <div class="caption"><p class="card-title">Amor (mural)</p><p class="card-meta">2023</p></div>
-      </a>
-      <a class="work" href="lovers-eye/" aria-label="Lover's eye (serie), 2023">
-        <div class="thumb"><img src="img/obras/lovers-eye/1.jpg" alt="Lover's eye (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Lover's eye (serie)</strong><em>2023</em></span></div>
-        <div class="caption"><p class="card-title">Lover's eye (serie)</p><p class="card-meta">2023</p></div>
-      </a>
-      <a class="work" href="el-lenguaje-de-las-flores/" aria-label="El lenguaje de las flores (serie), 2020">
-        <div class="thumb"><img src="img/obras/el-lenguaje-de-las-flores/1.jpg" alt="El lenguaje de las flores (serie)" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>El lenguaje de las flores (serie)</strong><em>2020</em></span></div>
-        <div class="caption"><p class="card-title">El lenguaje de las flores (serie)</p><p class="card-meta">2020</p></div>
-      </a>
-      <a class="work" href="el-aconcagua/" aria-label="Retrato del Aconcagua, 2023">
-        <div class="thumb"><img src="img/obras/el-aconcagua/1.jpg" alt="Retrato del Aconcagua" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Retrato del Aconcagua</strong><em>2023</em></span></div>
-        <div class="caption"><p class="card-title">Retrato del Aconcagua</p><p class="card-meta">2023</p></div>
-      </a>
-      <a class="work" href="el-tupungato/" aria-label="Retrato del Tupungato, 2020">
-        <div class="thumb"><img src="img/obras/el-tupungato/1.jpg" alt="Retrato del Tupungato" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Retrato del Tupungato</strong><em>2020</em></span></div>
-        <div class="caption"><p class="card-title">Retrato del Tupungato</p><p class="card-meta">2020</p></div>
-      </a>
-      <a class="work" href="todas-las-caras-de-la-luna-seran-nuestras/" aria-label="Todas las caras de la Luna serán nuestras, 2019">
-        <div class="thumb"><img src="img/obras/todas-las-caras-de-la-luna-seran-nuestras/1.jpg" alt="Todas las caras de la Luna serán nuestras" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>Todas las caras de la Luna serán nuestras</strong><em>2019</em></span></div>
-        <div class="caption"><p class="card-title">Todas las caras de la Luna serán nuestras</p><p class="card-meta">2019</p></div>
-      </a>
-      <a class="work" href="flora-y-fauna/" aria-label="La prueba, 2020">
-        <div class="thumb"><img src="img/obras/flora-y-fauna/1.jpg" alt="La prueba" loading="lazy" onerror="this.remove()"><span class="veil" aria-hidden="true"><strong>La prueba</strong><em>2020</em></span></div>
-        <div class="caption"><p class="card-title">La prueba</p><p class="card-meta">2020</p></div>
+      <a class="work" href="proyecciones/">
+        <div class="thumb"><img src="img/obras/proyecciones/1.jpg" alt="Proyecciones" loading="lazy" onerror="this.remove()"></div>
+        <div class="caption"><p class="card-title">Proyecciones</p><p class="card-meta">Video mapping · 2026</p></div>
       </a>
     </div>
+    <p class="more"><a href="obras.html">Ver todas las obras →</a></p>
   </section>
 </main>
 

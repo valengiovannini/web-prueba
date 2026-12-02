@@ -181,7 +181,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 
 <header class="wrap site-header">
   <nav class="site-nav" id="menu" aria-label="Principal">
-    <a href="../index.html#obras" aria-current="page">Obras</a>
+    <a href="../obras.html" aria-current="page">Obras</a>
     <a href="../sobre-mi.html" >Sobre mí</a>
     <a href="../catalogo.html">Catálogo</a>
     <a href="../contacto.html">Contacto</a>
@@ -201,11 +201,12 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   </div>
   <div class="obra-text" id="tx"></div>
   <p class="venta" id="venta" hidden><a href="../catalogo.html">Obra disponible para la venta · Ver en el catálogo</a></p>
+  <p class="venta" id="ext" hidden><a target="_blank" rel="noopener"></a></p>
   <div class="obra-imgs" id="im"></div>
   <nav class="obra-nav" aria-label="Otras obras">
-    <a class="prev" id="prev" href="../index.html#obras">←</a>
-    <a class="all" href="../index.html#obras">Todas las obras</a>
-    <a class="next" id="next" href="../index.html#obras">→</a>
+    <a class="prev" id="prev" href="../obras.html">←</a>
+    <a class="all" id="all" href="../obras.html">Todas las obras</a>
+    <a class="next" id="next" href="../obras.html">→</a>
   </nav>
 </main>
 
@@ -223,7 +224,9 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 <script src="../js/obras.js"></script>
 <script>
 { // arma la página de la obra a partir de js/obras.js
-  const slug = document.body.dataset.obra, list = window.OBRAS || [];
+  const slug = document.body.dataset.obra, all = window.OBRAS || [];
+  const me = all.find(o => o.slug === slug) || {};
+  const list = all.filter(o => (o.seccion || 'obras') === (me.seccion || 'obras'));   // anterior/siguiente dentro de la misma sección
   const i = list.findIndex(o => o.slug === slug), o = list[i];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const nombre = o => o.tipo ? `${o.titulo} (${o.tipo})` : o.titulo;
@@ -233,6 +236,9 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
     document.getElementById('m').textContent = o.anio;
     document.getElementById('tx').innerHTML = (o.texto || []).map(p => `<p>${esc(p)}</p>`).join('');
     if (o.venta) document.getElementById('venta').hidden = false;
+    if (o.link){ const e = document.getElementById('ext'), a = e.querySelector('a'); a.href = o.link.url; a.textContent = o.link.texto + ' ↗'; e.hidden = false; }
+    if (o.categoria) document.getElementById('m').textContent = `${o.categoria} · ${o.anio}`;
+    if (o.seccion === 'proyectos'){ const a = document.getElementById('all'); a.textContent = 'Volver al inicio'; a.href = '../index.html#seleccion'; }
     document.getElementById('im').innerHTML = Array.from({length: o.imagenes || 1}, (_, k) =>
       `<figure><img src="../img/obras/${esc(o.slug)}/${k+1}.jpg" alt="${esc(nombre(o))}, foto ${k+1}" loading="${k ? 'lazy' : 'eager'}" onerror="this.remove()"></figure>`).join('');
     const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];

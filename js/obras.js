@@ -1,7 +1,8 @@
 /* =====================================================================
    OBRAS — editá solo esta lista.
    Las fotos van en img/obras/<slug>/1.jpg, 2.jpg… (la 1 es también la portada de la grilla).
-   El orden de la lista es el orden de la grilla en la home.
+   El orden de la lista es el orden de la página Obras.
+   seccion: "proyectos" = proyectos de arte + tecnología (no aparecen en la grilla de Obras).
    ===================================================================== */
 window.OBRAS = [
   {
@@ -75,5 +76,21 @@ window.OBRAS = [
     texto: ["[Pegá acá el texto de esta obra. Cada párrafo va entre comillas, separado por coma.]"],
     imagenes: 1,        // cantidad de fotos en img/obras/flora-y-fauna/ (1.jpg, 2.jpg, 3.jpg…)
     venta: false        // true si está disponible para la venta (muestra el link al catálogo)
+  },
+  {
+    slug: "kiosko", titulo: "Kiosko", tipo: "", anio: "2026", seccion: "proyectos", categoria: "Lámina + NFC",
+    texto: [
+      "Láminas en puntillismo de un carrito de golosinas típico de Mendoza. Cada lámina lleva un chip NFC: al acercar el celular se abre una cápsula con un juguetito al azar, cosas típicas de Mendoza como el Pasaje San Martín, el tranvía o el carrito.",
+      "Los juguetitos son modelos 3D que se pueden poner sobre la mesa en realidad aumentada y sacarles una foto."
+    ],
+    imagenes: 1,
+    link: { texto: "Abrir la cápsula", url: "https://kiosko.valengiovannini.com" },
+    venta: false
+  },
+  {
+    slug: "proyecciones", titulo: "Proyecciones", tipo: "", anio: "2026", seccion: "proyectos", categoria: "Video mapping",
+    texto: ["[Contá acá el proyecto: dónde fue, qué obras se proyectaron y cómo las animaste.]"],
+    imagenes: 1,
+    venta: false
   }
 ];
